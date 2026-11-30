@@ -1,4 +1,16 @@
-# Gustavo Gomes | Portfólio
+<div align="center">
+
+# Portfólio profissional
+
+**Identidade Saturno · Projetos e trajetória profissional**
+
+HTML · CSS · JavaScript
+
+[![Saturno](https://img.shields.io/badge/SATURNO-Portfolio-74569B?style=flat-square)](https://gustavogomes.dev.br)
+
+</div>
+
+---
 
 Portfólio estático de Gustavo Gomes, estudante de Engenharia da Computação e desenvolvedor. O site apresenta projetos, estudos de CyberSecurity e opções de contato direto.
 
@@ -38,3 +50,8 @@ Os cards apontam para repositórios do GitHub e incluem projetos front-end, back
 
 - GitHub: [github.com/zKILLAyt](https://github.com/zKILLAyt)
 - E-mail: [ferreiragu84@gmail.com](mailto:ferreiragu84@gmail.com)
+
+
+---
+
+[Perfil do desenvolvedor](https://github.com/zKILLAyt) · [Portfólio](https://gustavogomes.dev.br)
