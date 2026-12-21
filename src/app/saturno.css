@@ -187,6 +187,7 @@ input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
 .resume-section article p+p {margin-top:.35rem}
 .resume-section h3 {font-size:1.2rem}
 .resume-section p {max-width:72ch}
+.resume-section .prose {margin-block:0}
 @page resume-a4 {size:A4;margin:11mm}
 @media print {
   body:has(.resume-page),body:has(.resume-page) .portfolio {background:#fff;color:#111}
@@ -195,6 +196,13 @@ input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
   .resume-page :is(h1,h2,h3,p) {color:inherit;letter-spacing:normal}
   .resume-page h1 {font-size:24pt;margin-bottom:3pt}
   .resume-page h2 {font-size:13pt;border-top:1px solid #999;padding-top:4pt;margin-bottom:3pt;break-after:avoid}
+  .resume-page .page-heading {margin-bottom:4pt}
+  .resume-page .page-heading .eyebrow {display:none}
+  .resume-page .lede {font-size:11.5pt;line-height:1.3;max-width:none;margin-top:2pt}
+  .resume-page .resume-section {border:0;padding-block:5pt 0}
+  .resume-page .resume-section p {max-width:none}
+  .resume-page .resume-section article+article {margin-top:5pt}
+  .resume-page .resume-section article p+p {margin-top:1pt}
   .resume-page h3 {font-size:11pt;margin-bottom:1pt}
   .resume-page article {break-inside:avoid}
 }

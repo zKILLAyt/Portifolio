@@ -13,7 +13,10 @@ test('Conteúdo versionado é válido e sem identificadores repetidos',()=>{
   assert.equal(new Set(entries.map(entry=>entry.kind+'/'+entry.slug)).size,entries.length)
 })
 test('Conteúdo público não traz exemplos fictícios',()=>{
-  assert.doesNotMatch(JSON.stringify(published),/\(exemplo\)/i)
+  assert.doesNotMatch(JSON.stringify(entries),/\(exemplo\)/i)
+})
+test('Conteúdo versionado não expõe telefone',()=>{
+  assert.doesNotMatch(JSON.stringify(entries),/\+55|\(\d{2}\)\s*9?\d{4}|wa\.me/)
 })
 test('Projetos correspondem aos repositórios',()=>{
   assert.doesNotMatch(JSON.stringify(published),/mongodb/i)

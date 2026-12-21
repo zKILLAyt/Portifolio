@@ -13,6 +13,6 @@ export default async function Page(){
     {settings.sobre?.body&&<p className="prose">{settings.sobre.body}</p>}
     </div>
     <section className="section profile-section"><h2>Formação acadêmica e complementar</h2><Timeline items={education} empty="Nenhuma formação publicada."/></section>
-    {certs.length>0&&<section className="section"><h2>Certificações</h2><Timeline items={certs} empty="Nenhuma certificação publicada."/></section>}
+    {certs.length>0&&<section className="section"><h2>Certificações e cursos</h2><Timeline items={certs} empty="Nenhuma certificação publicada."/></section>}
   </div>
 }
