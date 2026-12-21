@@ -13,6 +13,8 @@ pnpm dev
 
 Abra http://localhost:3000. Sem variáveis do Supabase, as páginas públicas mostram a cópia do conteúdo original. O painel e o envio de contato dependem de um backend configurado.
 
+O conteúdo publicado sem banco fica em `src/lib/initial.json`. Edite esse arquivo e publique de novo para atualizar o site. Experiência e currículo aparecem quando têm registros com visibilidade `publico`. Se o Supabase for configurado, o conteúdo do banco prevalece.
+
 ## Supabase para desenvolvimento
 
 1. Inicie o Docker e rode `pnpm exec supabase start` nesta pasta. A CLI usa `supabase/config.jsonc` e aplica as migrações. Use as chaves que a CLI informar.
@@ -56,7 +58,7 @@ O projeto `gustavo-portfolio` foi usado para verificar o banco e a API hospedado
 1. Revise as tabelas e políticas do destino e faça backup antes de aplicar mudanças em um banco existente. Em um projeto vazio de homologação, vincule com `pnpm exec supabase link --project-ref <referência>`. Confira `pnpm exec supabase db push --linked --dry-run` e aplique com `pnpm exec supabase db push --linked`. A migração de portfólio insere os registros iniciais e preserva conflitos por tipo e identificador.
 2. Em **Authentication → URL Configuration**, configure a URL canônica e permita o destino exato `/estacao/confirmar` no ambiente correspondente. Desabilite cadastros públicos e anônimos. Use senha mínima de 12 caracteres, exija a senha atual para alterações iniciadas pelo painel e habilite TOTP. Use validade de 3.600 segundos para o token de acesso e rotação de refresh tokens. Os limites nativos por inatividade e duração total de sessão dependem do plano.
 3. Em **Authentication → Emails → SMTP Settings**, configure o host, a porta, o usuário, a senha ou token e o nome e endereço verificado do remetente. Desative o rastreamento de cliques no provedor SMTP para preservar os links de autenticação. Em **Templates**, copie `confirmation.html`, `invite.html`, `recovery.html` e `password-changed.html` para **Confirm sign up**, **Invite user**, **Reset password** e **Password changed**, respectivamente. Ative a notificação de alteração de senha.
-4. Em **Vercel → Project → Settings → Environment Variables**, selecione o ambiente correspondente da tabela abaixo. A aplicação usa o preset Next.js e `pnpm build`. Configure as três variáveis de URL e identificação pública antes de qualquer build na Vercel.
+4. Em **Vercel → Project → Settings → Environment Variables**, selecione o ambiente correspondente da tabela abaixo. A aplicação usa o preset Next.js e `pnpm build`. Para publicar sem banco, deixe as variáveis do Supabase ausentes. Para usar o painel, configure as três variáveis de URL e identificação pública.
 5. Antes de promover, verifique login, convite, recuperação, MFA, encerramento de sessão, papéis OWNER/ADMIN/USER, publicação e retirada de projetos, download restrito, upload e contato com SMTP e Turnstile reais. Após despublicar, verifique a URL direta do projeto e a do arquivo.
 6. Revise os registros profissionais da Etapa 5 com Gustavo Gomes, confirme a formação complementar informada, valide os links dos projetos e publique no CMS a versão do PDF aprovada para compartilhamento.
 
@@ -76,6 +78,13 @@ pnpm run typecheck
 pnpm run build
 pnpm exec playwright install chromium
 pnpm run test:browser
+```
+
+Para testar a versão sem banco no PowerShell:
+
+```powershell
+$env:NEXT_PUBLIC_SUPABASE_URL=''; $env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=''; pnpm run build
+$env:PORTFOLIO_STATIC='1'; pnpm run test:browser
 ```
 
 Os testes SQL executam as migrações no PGlite com tabelas de apoio para Auth e Storage. Eles verificam as políticas PostgreSQL e não executam os serviços hospedados. A suíte Playwright verifica a experiência pública, o redirecionamento anônimo, SEO, navegação móvel e teclado, ferramentas locais e acessibilidade automatizada.

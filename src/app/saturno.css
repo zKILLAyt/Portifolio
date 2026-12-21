@@ -209,6 +209,8 @@ input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
 .tool-page .form {max-width:52rem}
 .contact-grid {grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(1.5rem,5vw,5rem)}
 .contact-grid .panel {border:0;border-top:2px solid var(--accent);padding:1.4rem 0;background:transparent}
+.contact-grid.contact-direct {grid-template-columns:minmax(0,36rem)}
+.contact-direct .actions {margin-top:.65rem}
 .contact-grid .panel + .panel {border-top-color:var(--mint)}
 .contact-grid .panel + .panel .actions {display:grid;margin-top:.65rem}
 .contact-grid .panel + .panel .button {justify-content:flex-start}

@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import type { Database } from './database.types'
 export const endpoint = process.env.NEXT_PUBLIC_SUPABASE_URL
 export const publishable = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+export const panelAvailable = Boolean(endpoint && publishable)
 export const authEmailAvailable = process.env.VERCEL_ENV !== 'preview' || process.env.AUTH_EMAIL_ENABLED === 'true'
 const options = { auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false} }
 export function publicDb() {

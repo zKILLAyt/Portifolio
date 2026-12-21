@@ -1,18 +1,24 @@
 import { defineConfig } from '@playwright/test'
 const visual = process.env.PORTFOLIO_VISUAL === '1'
+const fixed = process.env.PORTFOLIO_STATIC === '1'
+const fixedBase = 'http://127.0.0.1:3015'
 const visualBase = 'http://127.0.0.1:3014'
 const fixtureBase = 'http://127.0.0.1:54372'
 export default defineConfig({
   testDir:'./tests/browser',
+  testMatch:fixed?'static.spec.mjs':'*.spec.mjs',
   outputDir:'./test-results/playwright',
   use:{
-    baseURL:visual ? visualBase : process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000',
+    baseURL:fixed ? fixedBase : visual ? visualBase : process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000',
     launchOptions:{
       executablePath:process.env.PORTFOLIO_CHROME_PATH,
       args:visual||process.env.PORTFOLIO_REQUIRE_WEBGL?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:undefined,
     },
   },
-  webServer:visual?[
+  webServer:fixed?{
+    command:'node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3015',url:fixedBase,
+    env:{NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:''},
+  }:visual?[
     {command:'node tests/browser/saturno-fixture.mjs',url:fixtureBase+'/health'},
     {command:'node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3014',url:visualBase+'/saturno.webp',timeout:120000,env:{
       NEXT_PUBLIC_SITE_URL:visualBase, NEXT_PUBLIC_SUPABASE_URL:fixtureBase, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'local-fixture-public',

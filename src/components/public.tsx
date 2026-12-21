@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import { ViewTransition } from 'react'
-import { ArrowUpRight, Boxes, Braces, CalendarCheck, Database, Gamepad2, Headset, Layers3, PawPrint, Plus, Shield, Swords, Utensils } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Boxes, Braces, CalendarCheck, Database, Gamepad2, Headset, Layers3, PawPrint, Plus, Shield, Swords, Utensils } from 'lucide-react'
 import { statuses, type Entry } from '@/lib/model'
 import { caseSections } from '@/lib/case-study'
 
 const projectIcons = new Map([
   ['petcare',PawPrint], ['restaurant-website',Utensils], ['habitquest',CalendarCheck],
-  ['ficha-rpg-semi-deuses',Swords], ['api-estoque',Boxes], ['helpdesk-api',Headset],
+  ['ficha-rpg-semi-deuses',Swords], ['api-estoque',Boxes], ['helpdesk-api',Headset], ['bookstore-manager-cli',BookOpen],
   ['pokedex-typescript-lite',Database], ['gametracker',Gamepad2], ['cybersecurity',Shield],
 ])
 export function Heading({label,title,description}:{label:string,title:string,description?:string}) {

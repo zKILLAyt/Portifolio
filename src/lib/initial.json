@@ -4,7 +4,7 @@
     "kind": "site",
     "slug": "inicio",
     "title": "Gustavo Gomes",
-    "summary": "Estudante de Engenharia da Computação. Desenvolvo automações e ferramentas para simplificar operações.",
+    "summary": "Estudante de Engenharia da Computação. Trabalho com dados e automação de processos fiscais e desenvolvo software.",
     "body": "Dados, Automação e Desenvolvimento de Software",
     "group_name": "Saturno",
     "tags": [],
@@ -13,15 +13,15 @@
     "featured": false,
     "links": {},
     "position": 0,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000002",
     "kind": "site",
     "slug": "sobre",
     "title": "Sobre mim",
-    "summary": "Estudo Engenharia da Computação e desenvolvo soluções de software.",
-    "body": "Desenvolvo ferramentas e automações para simplificar tarefas.",
+    "summary": "Sou estudante de Engenharia da Computação e atuo com dados e automação de processos fiscais.",
+    "body": "Desenvolvo soluções que conectam software, dados e necessidades reais de negócio.\n\nTenho interesse em arquitetura de software, APIs, bancos de dados e cibersegurança.",
     "group_name": "",
     "tags": [],
     "status": "ativo",
@@ -29,7 +29,7 @@
     "featured": false,
     "links": {},
     "position": 1,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000003",
@@ -37,7 +37,7 @@
     "slug": "contato",
     "title": "Vamos conversar?",
     "summary": "Me escreva sobre projetos, oportunidades ou colaborações.",
-    "body": "",
+    "body": "ferreiragu84@gmail.com",
     "group_name": "",
     "tags": [],
     "status": "ativo",
@@ -47,14 +47,14 @@
       "github": "https://github.com/zKILLAyt"
     },
     "position": 2,
-    "updated_at": "2026-11-28T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000004",
     "kind": "site",
     "slug": "laboratorio",
     "title": "Gusta Labs",
-    "summary": "Minha central privada para desenvolver ferramentas, organizar projetos e acompanhar experimentos.",
+    "summary": "Ferramentas e experimentos que funcionam direto no navegador.",
     "body": "O painel reúne meu acervo de desenvolvimento. Contas convidadas podem acessar os recursos liberados na estação.",
     "group_name": "",
     "tags": [],
@@ -63,7 +63,7 @@
     "featured": false,
     "links": {},
     "position": 3,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000005",
@@ -169,10 +169,11 @@
     "visibility": "publico",
     "featured": false,
     "links": {
-      "repositorio": "https://github.com/zKILLAyt/projetec-restaurant"
+      "repositorio": "https://github.com/zKILLAyt/projetec-restaurant",
+      "demo": "https://zkillayt.github.io/projetec-restaurant/"
     },
     "position": 9,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000011",
@@ -191,10 +192,11 @@
     "visibility": "publico",
     "featured": true,
     "links": {
-      "repositorio": "https://github.com/zKILLAyt/HabitQuest"
+      "repositorio": "https://github.com/zKILLAyt/HabitQuest",
+      "demo": "https://zkillayt.github.io/HabitQuest/"
     },
     "position": 10,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000012",
@@ -213,32 +215,58 @@
     "visibility": "publico",
     "featured": false,
     "links": {
-      "repositorio": "https://github.com/zKILLAyt/Projetec-RPG---Semi-Deuses"
+      "repositorio": "https://github.com/zKILLAyt/Projetec-RPG---Semi-Deuses",
+      "demo": "https://zkillayt.github.io/Projetec-RPG---Semi-Deuses/"
     },
     "position": 11,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000013",
     "kind": "projeto",
     "slug": "api-estoque",
-    "title": "API de Estoque",
-    "summary": "API REST para controle de estoque.",
-    "body": "## Contexto\nProjeto de back-end para controle de estoque.\n\n## Problema identificado\nUma aplicação de estoque precisa de uma interface para trabalhar com os dados do inventário.\n\n## Solução desenvolvida\nAPI REST para controle de estoque.\n\n## Arquitetura\nServidor Node.js com Express e persistência em MongoDB.\n\n## Funcionalidades\nAcesso a operações de controle de estoque por meio de uma API REST.\n\n## Desafios técnicos\nRepresentar dados de estoque no MongoDB e expor operações pela API.\n\n## Resultados documentados\nO portfólio original documenta a API e a integração com MongoDB.\n\n## Aprendizados\nIntegração entre uma API REST e um banco orientado a documentos.",
-    "group_name": "Back-end",
+    "title": "Estoque Full Stack",
+    "summary": "Controle de estoque com painel em React, API REST e acesso por perfil.",
+    "body": "## Contexto\nAplicação full stack para controlar produtos e movimentações de estoque.\n\n## Problema identificado\nO controle de estoque precisa registrar entradas e saídas, manter o histórico e limitar o que cada perfil pode fazer.\n\n## Solução desenvolvida\nAPI REST com autenticação e uma interface web que consome os mesmos dados.\n\n## Arquitetura\nBack-end em Node.js com Express e MySQL. Front-end em React com Vite, separado da API.\n\n## Funcionalidades\nLogin com JWT, perfis admin e operator, cadastro de produtos, entradas e saídas, histórico de movimentações e dashboard com métricas.\n\n## Desafios técnicos\nAplicar o controle de acesso por perfil na API e manter a interface integrada às movimentações.\n\n## Resultados documentados\nO repositório reúne a API, a interface web e as instruções para executar as duas partes.\n\n## Aprendizados\nAutenticação com JWT, controle de acesso por perfil e integração entre React e uma API REST.",
+    "group_name": "Full Stack",
     "tags": [
       "Node.js",
       "Express",
-      "MongoDB"
+      "React",
+      "MySQL",
+      "JWT"
     ],
     "status": "ativo",
     "visibility": "publico",
     "featured": true,
     "links": {
-      "repositorio": "https://github.com/zKILLAyt/estoque-api"
+      "repositorio": "https://github.com/zKILLAyt/estoque-api",
+      "demo": "https://estoque-api-three.vercel.app"
     },
     "position": 12,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "4ff79f50-0b98-4f46-b1a6-000000000055",
+    "kind": "projeto",
+    "slug": "bookstore-manager-cli",
+    "title": "Bookstore Manager CLI",
+    "summary": "Gerenciamento de livraria pelo terminal, com empréstimos e relatórios em PostgreSQL.",
+    "body": "## Contexto\nAtividade avaliativa do curso de Back-end com Node.js, TypeScript e PostgreSQL.\n\n## Problema identificado\nUma livraria precisa controlar o acervo, os clientes e os livros emprestados.\n\n## Solução desenvolvida\nAplicação de linha de comando para cadastros, empréstimos, devoluções e relatórios.\n\n## Arquitetura\nAplicação em TypeScript dividida em menus, controllers, services, repositories e models. Os comandos SQL são executados pela biblioteca pg.\n\n## Funcionalidades\nCadastro de autores, livros e clientes, controle de empréstimos com verificação de disponibilidade e relatórios sobre os dados.\n\n## Desafios técnicos\nRelacionar livros, clientes e empréstimos e consultar esses dados com junções e agregações.\n\n## Resultados documentados\nO repositório documenta a estrutura do banco, os menus e as consultas disponíveis.\n\n## Aprendizados\nModelagem relacional, consultas SQL e separação de responsabilidades em camadas.",
+    "group_name": "Back-end",
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "status": "ativo",
+    "visibility": "publico",
+    "featured": false,
+    "links": {
+      "repositorio": "https://github.com/zKILLAyt/bookstore-manager-cli"
+    },
+    "position": 13,
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000014",
@@ -268,8 +296,8 @@
     "kind": "projeto",
     "slug": "pokedex-typescript-lite",
     "title": "Pokédex TypeScript Lite",
-    "summary": "Catálogo local de Pokémon com consultas à PokéAPI por nome ou ID.",
-    "body": "## Contexto\nProjeto de catálogo de Pokémon integrado à PokéAPI.\n\n## Problema identificado\nConsultar a PokéAPI e manter um catálogo local dos registros selecionados.\n\n## Solução desenvolvida\nConsulta por nome ou ID, com operações sobre o catálogo local.\n\n## Arquitetura\nAplicação Node.js em TypeScript, integrada à PokéAPI e com persistência local.\n\n## Funcionalidades\nConsulta por nome ou ID, listagem e remoção de registros, com tratamento de erros.\n\n## Desafios técnicos\nTratar falhas em consultas externas e manter o catálogo local consistente.\n\n## Resultados documentados\nO currículo documenta operações de consulta, listagem e remoção no catálogo.\n\n## Aprendizados\nIntegração com serviços externos e tratamento de erros em TypeScript.",
+    "summary": "Aplicação de terminal que consulta a PokéAPI e mantém um catálogo em memória.",
+    "body": "## Contexto\nAplicação de terminal integrada à PokéAPI.\n\n## Problema identificado\nConsultar a PokéAPI e organizar um catálogo com os registros selecionados.\n\n## Solução desenvolvida\nConsulta por nome ou ID, com operações sobre um catálogo mantido em memória.\n\n## Arquitetura\nAplicação Node.js em TypeScript. O catálogo existe em memória durante a execução.\n\n## Funcionalidades\nConsulta por nome ou ID, inclusão sem duplicidade, listagem e remoção de registros, com tratamento de erros.\n\n## Desafios técnicos\nTratar falhas em consultas externas e impedir registros duplicados.\n\n## Resultados documentados\nO repositório documenta consulta, inclusão, listagem e remoção no terminal.\n\n## Aprendizados\nIntegração com serviços externos e tratamento de erros em TypeScript.",
     "group_name": "Back-end",
     "tags": [
       "TypeScript",
@@ -283,27 +311,31 @@
       "repositorio": "https://github.com/zKILLAyt/pokedex-typescript-lite"
     },
     "position": 14,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000016",
     "kind": "projeto",
     "slug": "gametracker",
     "title": "GameTracker",
-    "summary": "Aplicação full stack para gerenciamento de jogos.",
-    "body": "## Contexto\nProjeto full stack para gerenciamento de jogos.\n\n## Problema identificado\nOrganizar a interface e a lógica do aplicativo em uma aplicação de gerenciamento.\n\n## Solução desenvolvida\nAplicação que reúne front-end e back-end para gerenciamento de jogos.\n\n## Arquitetura\nFront-end e back-end organizados em partes distintas, com JavaScript no projeto.\n\n## Funcionalidades\nGerenciamento de jogos por meio de uma aplicação full stack.\n\n## Desafios técnicos\nDefinir a divisão de responsabilidades entre interface e servidor.\n\n## Resultados documentados\nO catálogo original identifica o aplicativo full stack e suas duas partes.\n\n## Aprendizados\nOrganização de uma aplicação em front-end e back-end.",
+    "summary": "Base de uma aplicação web para acompanhamento de jogos, em estágio inicial.",
+    "body": "## Contexto\nProjeto em estágio inicial para acompanhar jogos.\n\n## Arquitetura\nFront-end em React e TypeScript, com Vite e Tailwind CSS. Back-end em Express e TypeScript.\n\n## Estado atual\nA versão atual tem uma interface inicial e uma rota para verificar o servidor. O gerenciamento de jogos ainda não foi implementado.",
     "group_name": "Full Stack",
     "tags": [
-      "JavaScript"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express"
     ],
-    "status": "ativo",
+    "status": "em-desenvolvimento",
     "visibility": "publico",
     "featured": false,
     "links": {
       "repositorio": "https://github.com/zKILLAyt/GameTracker"
     },
     "position": 15,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000017",
@@ -347,7 +379,7 @@
     "kind": "tecnologia",
     "slug": "javascript",
     "title": "JavaScript",
-    "summary": "PetCare, HabitQuest, Ficha RPG e GameTracker.",
+    "summary": "PetCare, HabitQuest, Ficha RPG e Estoque Full Stack.",
     "body": "",
     "group_name": "Desenvolvimento frontend",
     "tags": [
@@ -358,14 +390,14 @@
     "featured": false,
     "links": {},
     "position": 18,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000020",
     "kind": "tecnologia",
     "slug": "typescript",
     "title": "TypeScript",
-    "summary": "Pokédex TypeScript Lite.",
+    "summary": "Bookstore Manager CLI, Pokédex TypeScript Lite e GameTracker.",
     "body": "",
     "group_name": "Desenvolvimento backend",
     "tags": [
@@ -376,7 +408,7 @@
     "featured": false,
     "links": {},
     "position": 19,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000021",
@@ -437,7 +469,7 @@
     "kind": "tecnologia",
     "slug": "node-js",
     "title": "Node.js",
-    "summary": "API de Estoque, HelpDesk API e Pokédex TypeScript Lite.",
+    "summary": "Estoque Full Stack, HelpDesk API, Bookstore Manager CLI e Pokédex TypeScript Lite.",
     "body": "",
     "group_name": "Desenvolvimento backend",
     "tags": [
@@ -448,14 +480,14 @@
     "featured": false,
     "links": {},
     "position": 23,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000025",
     "kind": "tecnologia",
     "slug": "express",
     "title": "Express",
-    "summary": "API de Estoque e HelpDesk API.",
+    "summary": "Estoque Full Stack e HelpDesk API.",
     "body": "",
     "group_name": "Desenvolvimento backend",
     "tags": [
@@ -466,14 +498,14 @@
     "featured": false,
     "links": {},
     "position": 24,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000026",
     "kind": "tecnologia",
     "slug": "apis-rest",
     "title": "APIs REST",
-    "summary": "API de Estoque e HelpDesk API.",
+    "summary": "Estoque Full Stack e HelpDesk API.",
     "body": "",
     "group_name": "Desenvolvimento backend",
     "tags": [
@@ -484,14 +516,14 @@
     "featured": false,
     "links": {},
     "position": 25,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000027",
     "kind": "tecnologia",
     "slug": "mysql",
     "title": "MySQL",
-    "summary": "HelpDesk API.",
+    "summary": "Estoque Full Stack e HelpDesk API.",
     "body": "",
     "group_name": "Banco de dados",
     "tags": [
@@ -502,7 +534,7 @@
     "featured": false,
     "links": {},
     "position": 26,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000028",
@@ -516,11 +548,11 @@
       "Usada em projetos"
     ],
     "status": "ativo",
-    "visibility": "publico",
+    "visibility": "privado",
     "featured": false,
     "links": {},
     "position": 27,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000029",
@@ -635,7 +667,7 @@
     "kind": "tecnologia",
     "slug": "jwt",
     "title": "JWT",
-    "summary": "Autenticação na HelpDesk API.",
+    "summary": "Autenticação no Estoque Full Stack e na HelpDesk API.",
     "body": "",
     "group_name": "Segurança de aplicações",
     "tags": [
@@ -646,7 +678,7 @@
     "featured": false,
     "links": {},
     "position": 34,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000036",
@@ -813,16 +845,16 @@
     "kind": "tecnologia",
     "slug": "postgresql",
     "title": "PostgreSQL",
-    "summary": "Banco de dados relacional.",
+    "summary": "Bookstore Manager CLI.",
     "body": "",
     "group_name": "Banco de dados",
     "tags": [],
     "status": "ativo",
-    "visibility": "privado",
+    "visibility": "publico",
     "featured": false,
     "links": {},
     "position": 45,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000047",
@@ -893,32 +925,32 @@
     "kind": "tecnologia",
     "slug": "react",
     "title": "React",
-    "summary": "Interfaces web.",
+    "summary": "Estoque Full Stack, GameTracker e este portfólio.",
     "body": "",
-    "group_name": "Frontend",
+    "group_name": "Desenvolvimento frontend",
     "tags": [],
     "status": "ativo",
-    "visibility": "privado",
+    "visibility": "publico",
     "featured": false,
     "links": {},
     "position": 50,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000052",
     "kind": "tecnologia",
     "slug": "next-js",
     "title": "Next.js",
-    "summary": "Aplicações web.",
+    "summary": "Este portfólio.",
     "body": "",
-    "group_name": "Frontend",
+    "group_name": "Desenvolvimento frontend",
     "tags": [],
     "status": "ativo",
-    "visibility": "privado",
+    "visibility": "publico",
     "featured": false,
     "links": {},
     "position": 51,
-    "updated_at": "2026-11-29T00:00:00Z"
+    "updated_at": "2026-12-21T00:00:00Z"
   },
   {
     "id": "4ff79f50-0b98-4f46-b1a6-000000000053",

@@ -1,17 +1,8 @@
 import type { NextConfig } from 'next'
+import { checkDeployEnv } from './src/lib/deploy-env'
 import { canonicalOrigin } from './src/lib/site-metadata'
 
-if (process.env.VERCEL_ENV === 'production' || process.env.VERCEL_ENV === 'preview') {
-  for (const name of ['NEXT_PUBLIC_SITE_URL','NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']) {
-    if (!process.env[name]?.trim()) throw new Error(`Variável obrigatória no Vercel: ${name}`)
-  }
-  for (const name of ['NEXT_PUBLIC_SITE_URL','NEXT_PUBLIC_SUPABASE_URL']) {
-    if (new URL(process.env[name]!).protocol !== 'https:') throw new Error(`Use HTTPS em ${name} no Vercel.`)
-  }
-}
-if (process.env.VERCEL_ENV === 'production' && new URL(process.env.NEXT_PUBLIC_SITE_URL!).origin !== canonicalOrigin) {
-  throw new Error(`Use NEXT_PUBLIC_SITE_URL=${canonicalOrigin} em Production no Vercel.`)
-}
+checkDeployEnv(process.env, canonicalOrigin)
 
 const config: NextConfig = {
   poweredByHeader: false,
@@ -22,10 +13,6 @@ const config: NextConfig = {
     return [
       {source:'/index.html',destination:'/',permanent:true},
       {source:'/cybersecurity.html',destination:'/projetos/cybersecurity',permanent:true},
-      ...(process.env.VERCEL_ENV === 'production' ? [{
-        source: '/:path*', has: [{ type: 'host' as const, value: 'www.gustavogomes.dev.br' }],
-        destination: canonicalOrigin + '/:path*', permanent: true,
-      }] : []),
     ]
   },
   async headers() {

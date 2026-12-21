@@ -13,7 +13,7 @@ export default async function Page(){
   const siteKey=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   const ready=Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY&&process.env.CONTACT_RATE_SECRET&&process.env.TURNSTILE_SECRET_KEY&&siteKey)
   return <div className="frame page contact-page"><Heading label="Contato" title={info?.title || 'Contato'} description={info?.summary}/>
-    <div className="contact-grid"><section className="panel"><h2>Enviar mensagem</h2>{ready&&siteKey?<ContactForm siteKey={siteKey}/>:<p className="empty">O formulário está indisponível. Use um dos canais de contato.</p>}</section>
+    <div className={ready?'contact-grid':'contact-grid contact-direct'}>{ready&&siteKey&&<section className="panel"><h2>Enviar mensagem</h2><ContactForm siteKey={siteKey}/></section>}
     <section className="panel"><h2>Canais de contato</h2><div className="actions">
       {settings.curriculo&&<Link className="button secondary" href="/curriculo">Currículo online</Link>}
       {info?.body&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.body)&&<a className="button secondary" href={'mailto:'+info.body}><Mail size={17} aria-hidden="true"/> E-mail <ArrowUpRight size={15} aria-hidden="true"/></a>}

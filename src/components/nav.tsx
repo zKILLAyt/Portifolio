@@ -9,7 +9,7 @@ function NavigationStatus(){
   const { pending } = useLinkStatus()
   return pending ? <span className="nav-pending" role="status"><span className="sr-only">Carregando página</span></span> : null
 }
-export function Nav() {
+export function Nav({experience}:{experience:boolean}) {
   const path=usePathname()
   const [open,setOpen]=useState(false)
   const toggle=useRef<HTMLButtonElement>(null)
@@ -27,7 +27,7 @@ export function Nav() {
     <Link className="brand" href="/" onClick={()=>setOpen(false)}><Mark/> Gustavo Gomes</Link>
     <button ref={toggle} type="button" className="menu" aria-label={open?'Fechar menu':'Abrir menu'} aria-expanded={open} aria-controls="site-nav" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
     <nav id="site-nav" aria-label="Principal" className={open?'open':''}>
-      {pages.map(([href,label])=><Link key={href} href={href} aria-current={(href==='/'?path===href:path===href || path.startsWith(href+'/'))?'page':undefined} onClick={()=>setOpen(false)}>{label}<NavigationStatus/></Link>)}
+      {pages.filter(([href])=>experience||href!=='/experiencia').map(([href,label])=><Link key={href} href={href} aria-current={(href==='/'?path===href:path===href || path.startsWith(href+'/'))?'page':undefined} onClick={()=>setOpen(false)}>{label}<NavigationStatus/></Link>)}
     </nav>
   </div></header>
 }
