@@ -13,7 +13,7 @@ pnpm dev
 
 Abra http://localhost:3000. Sem variáveis do Supabase, as páginas públicas mostram a cópia do conteúdo original. O painel e o envio de contato dependem de um backend configurado.
 
-O conteúdo publicado sem banco fica em `src/lib/initial.json`. Edite esse arquivo e publique de novo para atualizar o site. Experiência e currículo aparecem quando têm registros com visibilidade `publico`. Se o Supabase for configurado, o conteúdo do banco prevalece.
+O conteúdo publicado sem banco fica em `src/lib/initial.json`. Edite esse arquivo e publique de novo para atualizar o site. Experiência e currículo aparecem quando têm registros com visibilidade `publico`. Se o Supabase for configurado, o conteúdo do banco prevalece. Se o banco não responder, as páginas públicas usam essa cópia e o painel fica indisponível. Para levar esse conteúdo a um banco novo, rode `supabase/carga/conteudo-publicado.sql` uma única vez, depois das migrações. A carga sobrescreve edições feitas no painel.
 
 ## Supabase para desenvolvimento
 
