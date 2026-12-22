@@ -200,3 +200,11 @@ test('Contato exige serviço e limita submissões repetidas',async t=>{
   await identity(db,'authenticated',user)
   assert.deepEqual(await read(db,'select id from public.contact_messages'),[])
 })
+test('Carga inicial deixa o banco igual ao conteúdo publicado',async t=>{
+  const db=await setup();t.after(()=>db.close())
+  await db.exec(await readFile(new URL('../supabase/carga/conteudo-publicado.sql',import.meta.url),'utf8'))
+  const expected=JSON.parse(await readFile(new URL('../src/lib/initial.json',import.meta.url),'utf8')).map(({updated_at,...entry})=>entry)
+  const byId=(a,b)=>a.id.localeCompare(b.id)
+  const saved=await read(db,'select id,kind,slug,title,summary,body,group_name,tags,status,visibility,featured,links,position from public.entries where id<>all($1::uuid[])',[[privateEntry,publicEntry]])
+  assert.deepEqual(saved.sort(byId),expected.sort(byId))
+})

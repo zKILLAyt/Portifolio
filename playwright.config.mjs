@@ -1,21 +1,26 @@
 import { defineConfig } from '@playwright/test'
 const visual = process.env.PORTFOLIO_VISUAL === '1'
 const fixed = process.env.PORTFOLIO_STATIC === '1'
+const offline = process.env.PORTFOLIO_OFFLINE === '1'
+const offlineBase = 'http://127.0.0.1:3016'
 const fixedBase = 'http://127.0.0.1:3015'
 const visualBase = 'http://127.0.0.1:3014'
 const fixtureBase = 'http://127.0.0.1:54372'
 export default defineConfig({
   testDir:'./tests/browser',
-  testMatch:fixed?'static.spec.mjs':'*.spec.mjs',
+  testMatch:offline?'offline.spec.mjs':fixed?'static.spec.mjs':'*.spec.mjs',
   outputDir:'./test-results/playwright',
   use:{
-    baseURL:fixed ? fixedBase : visual ? visualBase : process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000',
+    baseURL:offline ? offlineBase : fixed ? fixedBase : visual ? visualBase : process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000',
     launchOptions:{
       executablePath:process.env.PORTFOLIO_CHROME_PATH,
       args:visual||process.env.PORTFOLIO_REQUIRE_WEBGL?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:undefined,
     },
   },
-  webServer:fixed?{
+  webServer:offline?{
+    command:'node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3016',url:offlineBase+'/saturno.webp',timeout:120000,
+    env:{NEXT_PUBLIC_SITE_URL:offlineBase,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:9',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'offline'},
+  }:fixed?{
     command:'node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3015',url:fixedBase,
     env:{NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:''},
   }:visual?[
