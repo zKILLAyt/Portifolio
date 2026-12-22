@@ -87,6 +87,8 @@ createServer(async (request,response)=>{
   }
   if(url.pathname==='/auth/v1/user')return user?send(user):send({code:'session_not_found',msg:'Session not found'},401)
   if(url.pathname==='/rest/v1/entries'&&request.method==='GET')return send(filter(entries.filter(entry=>entry.visibility==='publico'||user?.id===profile.id),url.searchParams))
+  // Confirma a edição sem gravar: os testes paralelos compartilham estes registros.
+  if(url.pathname==='/rest/v1/entries'&&request.method==='PATCH'&&user?.id===profile.id)return send({id:url.searchParams.get('id').slice(3)})
   const readableFiles=resumeFiles.filter(file=>user?.id===profile.id||file.is_public&&resume.visibility==='publico')
   if(url.pathname==='/rest/v1/attachments'&&request.method==='GET')return send(filter(readableFiles,url.searchParams))
   if(url.pathname.startsWith('/storage/v1/object/')){

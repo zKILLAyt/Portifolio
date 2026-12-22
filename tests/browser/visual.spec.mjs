@@ -157,6 +157,26 @@ for(const [width,height] of [[1920,1080],[1440,900],[768,1024],[390,844]]) {
   })
 }
 
+test('Formulário do painel mantém os valores enviados',async({page})=>{
+  await signIn(page,'owner')
+  await visit(page,'/painel/conteudo/'+projects[0].id)
+  const title=page.getByLabel('Título',{exact:true}), visibility=page.getByRole('combobox',{name:'Visibilidade'})
+  const save=page.getByRole('button',{name:'Salvar conteúdo'}), feedback=page.locator('main').getByRole('status')
+  await expect(visibility).toHaveValue('publico')
+  await visibility.selectOption('privado')
+  await title.fill('Título editado')
+  await save.click()
+  await expect(feedback).toHaveText('Conteúdo salvo.')
+  await expect(visibility).toHaveValue('privado')
+  await expect(title).toHaveValue('Título editado')
+  await title.fill('   ')
+  await page.getByRole('textbox',{name:'Resumo'}).fill('Texto que não pode se perder')
+  await save.click()
+  await expect(feedback).toContainText('Revise os campos')
+  await expect(page.getByRole('textbox',{name:'Resumo'})).toHaveValue('Texto que não pode se perder')
+  await expect(visibility).toHaveValue('privado')
+})
+
 test('Domínio de publicação e prévia social',async({request})=>{
   const sitemap=await request.get('/sitemap.xml')
   const xml=await sitemap.text()

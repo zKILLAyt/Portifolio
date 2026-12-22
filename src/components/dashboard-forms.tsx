@@ -1,14 +1,21 @@
 'use client'
-import { useActionState,useState } from 'react'
+import { startTransition,useActionState,useState,type FormEvent } from 'react'
 import { kinds,labCategories,linkLabels,statuses,type Entry,type Kind } from '@/lib/model'
 import { saveEntry,deleteEntry,uploadFile,removeFile,savePreferences,invite,changeRole,changeGrant,type Result } from '@/lib/dashboard-actions'
 function Feedback({state}:{state:Result|null}){return state?<p className="notice" role="status">{state.message}</p>:null}
+// O React reinicia o formulário após a ação e devolve as listas ao valor inicial da página.
+// O envio manual mantém na tela o que foi salvo e o que foi digitado quando há erro.
+const keepValues=(action:(form:FormData)=>void)=>(event:FormEvent<HTMLFormElement>)=>{
+  event.preventDefault()
+  const form=new FormData(event.currentTarget)
+  startTransition(()=>action(form))
+}
 export function Editor({entry,categories,technologies,defaultKind='projeto'}:{entry?:Entry,categories:string[],technologies:string[],defaultKind?:Kind}){
   const [state,action,pending]=useActionState(saveEntry.bind(null,entry?.id||null),null)
   const [kind,setKind]=useState(entry?.kind||defaultKind)
   const lab=kind==='ferramenta'
   const resume=entry?.kind==='site'&&entry.slug==='curriculo'
-  return <form action={action} className="form panel">
+  return <form action={action} onSubmit={keepValues(action)} className="form panel">
     {resume&&<p className="hint">A visibilidade deste registro controla a página do currículo e o acesso ao PDF. A versão online usa os registros públicos de experiência, formação e certificações.</p>}
     <div className="form-grid"><label>Tipo<select name="kind" value={kind} onChange={event=>setKind(event.target.value as Kind)}>{Object.entries(kinds).map(([key,label])=><option key={key} value={key}>{key==='ferramenta'?'Ferramentas e recursos do Gusta Labs':label}</option>)}</select></label>
       <label>Identificador na URL<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={90} defaultValue={entry?.slug}/></label></div>
@@ -49,7 +56,7 @@ export function Upload({id,resume=false}:{id:string,resume?:boolean}){
 }
 export function Preferences({name,mode}:{name:string,mode:string}){
   const [state,action,pending]=useActionState(savePreferences,null)
-  return <form action={action} className="form"><label>Nome de exibição<input name="display_name" defaultValue={name} required maxLength={120}/></label>
+  return <form action={action} onSubmit={keepValues(action)} className="form"><label>Nome de exibição<input name="display_name" defaultValue={name} required maxLength={120}/></label>
     <label>Visualização padrão<select name="view_mode" defaultValue={mode}><option value="lista">Lista</option><option value="grade">Grade</option></select></label>
     <Feedback state={state}/><button className="button main-button" disabled={pending}>Salvar preferências</button></form>
 }
@@ -61,7 +68,7 @@ export function Invite(){
 }
 export function Role({id,role}:{id:string,role:string}){
   const [state,action,pending]=useActionState(changeRole,null)
-  return <form action={action} className="form"><input name="target_user" type="hidden" value={id}/>
+  return <form action={action} onSubmit={keepValues(action)} className="form"><input name="target_user" type="hidden" value={id}/>
     <label>Nível de acesso<select name="new_role" defaultValue={role}><option>USER</option><option>ADMIN</option></select></label>
     <Feedback state={state}/><button className="button secondary" disabled={pending}>Salvar acesso</button></form>
 }
