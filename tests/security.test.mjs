@@ -130,6 +130,24 @@ test('Publicação e retirada alteram acesso a arquivos',async t=>{
   await identity(db,'authenticated',owner)
   assert.ok((await read(db,'select id from public.activity_logs')).length>0)
 })
+test('Conferência de acesso da CDN segue as mesmas regras do download',async t=>{
+  const db=await setup();t.after(()=>db.close())
+  const files=()=>read(db,'select name from storage.objects order by name')
+  const restricted={name:privateEntry+'/'+privateFile}, open={name:publicEntry+'/'+publicFile}
+  // A CDN consulta esta operação antes de entregar o arquivo.
+  await db.query("select set_config('storage.test_operation','object.get_authenticated_info',false)")
+  await identity(db,'authenticated',admin)
+  assert.deepEqual(await files(),[restricted,open])
+  for(const [role,id] of [['anon'],['authenticated',user],['authenticated',uninvited]]){
+    await identity(db,role,id)
+    assert.deepEqual(await files(),[open])
+  }
+  for(const operation of ['object.sign','object.sign_many','object.list','object.list_v2']){
+    await db.query("select set_config('storage.test_operation',$1,false)",[operation])
+    await identity(db,'authenticated',admin)
+    assert.deepEqual(await files(),[],operation)
+  }
+})
 test('Currículo troca o PDF publicado sem perder versões anteriores',async t=>{
   const db=await setup();t.after(()=>db.close())
   const [{id:resume}]=await read(db,"select id from public.entries where kind='site' and slug='curriculo'")
